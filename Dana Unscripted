@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dana unscripted</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #f8f9f3;
+      --bg-card: #ffffff;
+      --bg-soft-yellow: #fdf6dc;
+      --bg-soft-sage: #ebf2e7;
+      --forest-green: #2d5239;
+      --meadow-green: #4c7a56;
+      --sun-gold: #d49b1a;
+      --buttercup: #f2c94c;
+      --petal-blush: #e9a89b;
+      --text-dark: #1f2e23;
+      --text-muted: #526356;
+      --border-soft: #dce5d7;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(45, 82, 57, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(242, 201, 76, 0.18) 0%, transparent 28%),
+        radial-gradient(circle at 92% 18%, rgba(76, 122, 86, 0.14) 0%, transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(233, 168, 155, 0.14) 0%, transparent 26%);
+      color: var(--text-dark);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      color: var(--forest-green);
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 249, 243, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 16px;
+    }
+
+    .brand-name {
+      font-size: 1.45rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--forest-green);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-soft-sage);
+      border: 1px solid var(--border-soft);
+      color: var(--forest-green);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 36px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-soft-yellow) 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 26px;
+      padding: 40px 34px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-soft-sage);
+      color: var(--forest-green);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .portrait-frame {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 22px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .portrait-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    .portrait-caption {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--forest-green);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--meadow-green);
+    }
+
+    .btn-secondary {
+      background: var(--buttercup);
+      color: var(--text-dark);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--forest-green);
+      border: 1px solid var(--border-soft);
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+    }
+
+    .section-header {
+      margin-bottom: 22px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      margin-top: 6px;
+      max-width: 680px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-accent-yellow {
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg-soft-yellow) 100%);
+    }
+
+    .card-accent-green {
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg-soft-sage) 100%);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .stat-number {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--forest-green);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .stat-change {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--meadow-green);
+      background: var(--bg-soft-sage);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* Discount Code Box */
+    .code-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1.5px dashed var(--sun-gold);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .code-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .code-value {
+      font-family: monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--forest-green);
+    }
+
+    .copy-btn {
+      background: var(--buttercup);
+      color: var(--text-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-soft-sage);
+      color: var(--forest-green);
+      margin-bottom: 12px;
+    }
+
+    .tag-soon {
+      background: var(--bg-soft-yellow);
+      color: #8a6100;
+    }
+
+    /* Social Links */
+    .social-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--bg-soft-sage);
+      color: var(--forest-green);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    .social-pill:hover {
+      background: var(--buttercup);
+    }
+
+    /* Contact Form */
+    form {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--forest-green);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      padding: 28px 0 42px;
+      border-top: 1px solid var(--border-soft);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Mobile Rules */
+    @media (max-width: 820px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 30px 22px;
+      }
+
+      .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        padding-bottom: 16px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-wrap {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand-name">🌼 Dana unscripted</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">Menu</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#reach">Reach &amp; Pages</a>
+        <a href="#speaking">Speaking</a>
+        <a href="#collaborations">Collaborations</a>
+        <a href="#affiliates">Affiliates &amp; Codes</a>
+        <a href="#products">Products &amp; Courses</a>
+        <a href="#contact">Reach Out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <div class="badge">🌿 Honest stories, speaking, collaborations &amp; creative tools</div>
+            <h1>Dana unscripted</h1>
+            <p>
+              Welcome to my corner of the web—rooted in real conversation, motivational speaking,
+              meaningful brand collaborations, affiliate partnerships including Tru Brit, digital
+              products as they arrive, and courses blooming soon.
+            </p>
+            <div class="btn-row">
+              <a href="#contact" class="btn btn-primary">Reach Out &amp; Collaborate</a>
+              <a href="#affiliates" class="btn btn-secondary">Tru Brit &amp; Discount Codes</a>
+              <a href="#products" class="btn btn-outline">Products &amp; Courses</a>
+            </div>
+          </div>
+          <div class="portrait-frame">
+            <img src="dana-meadow.jpg" alt="Dana unscripted in a sunlit green meadow with yellow flowers" />
+            <p class="portrait-caption">Dana unscripted &bull; Sunlit green &amp; yellow meadow</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reach">
+      <div class="container">
+        <div class="section-header">
+          <h2>Reach &amp; Where to Find Me</h2>
+          <p>
+            A quick snapshot of reach on my largest platform alongside my more personal, close-knit
+            space under Slimdaney.
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card card-accent-green">
+            <span class="tag">30-Day Reach</span>
+            <div class="stat-number">1,140,141</div>
+            <span class="stat-change">+109.0% vs 15 Nov (16 Nov – 15 Dec)</span>
+            <p>
+              Views across my largest social media dashboard over a 30-day window.
+            </p>
+          </div>
+
+          <div class="card card-accent-yellow">
+            <span class="tag">Community</span>
+            <div class="stat-number">41.2K</div>
+            <span class="stat-change">41,224 followers (+0.3% vs 15 Nov)</span>
+            <p>
+              Engaged followers tuning in for straight-talking posts, advocacy, and everyday moments.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="tag">Personal &amp; Close-Knit</span>
+            <h3>Slimdaney</h3>
+            <p>
+              A smaller, more personal account where I share mental health struggles, day-to-day
+              life, honest advice, holistic health, and amateur homesteading.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="speaking">
+      <div class="container">
+        <div class="section-header">
+          <h2>Motivational Speaking</h2>
+          <p>
+            Warm, grounded, and real talks designed to energise audiences, spark self-belief, and
+            invite honest growth.
+          </p>
+        </div>
+        <div class="grid-2">
+          <div class="card card-accent-green">
+            <span class="tag">Keynotes &amp; Talks</span>
+            <h3>Real-World Encouragement &amp; Mindset</h3>
+            <p>
+              Available for workshops, community events, women's circles, and team gatherings.
+              Every talk is tailored to the room so people leave feeling seen and ready to take a
+              gentle next step.
+            </p>
+          </div>
+          <div class="card">
+            <span class="tag">Booking Enquiries</span>
+            <h3>Events, Panels &amp; Hostings</h3>
+            <p>
+              Planning an event or looking for an engaging speaker? Share your dates, audience, and
+              theme in the contact section below and let's chat.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="collaborations">
+      <div class="container">
+        <div class="section-header">
+          <h2>Collaborations</h2>
+          <p>
+            Partnering with brands, creators, and businesses that align naturally with my values
+            and community.
+          </p>
+        </div>
+        <div class="card card-accent-yellow">
+          <h3>Let's Create Something Genuine Together</h3>
+          <p>
+            I love working on thoughtful campaigns, sponsored features, product storytelling, and
+            community collaborations where the fit feels authentic to my audience.
+          </p>
+          <div class="social-list">
+            <!-- Replace the links below with your exact social media URLs -->
+            <a href="https://instagram.com/YOUR_HANDLE" target="_blank" rel="noopener noreferrer" class="social-pill">🌻 Main Social</a>
+            <a href="https://instagram.com/Slimdaney" target="_blank" rel="noopener noreferrer" class="social-pill">🌿 Slimdaney (Personal)</a>
+            <a href="https://tiktok.com/@YOUR_HANDLE" target="_blank" rel="noopener noreferrer" class="social-pill">🌷 TikTok</a>
+            <a href="https://youtube.com/@YOUR_HANDLE" target="_blank" rel="noopener noreferrer" class="social-pill">🍃 YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="affiliates">
+      <div class="container">
+        <div class="section-header">
+          <h2>Affiliates &amp; Discount Codes</h2>
+          <p>
+            Brands I genuinely support—including a special discount code with Tru Brit.
+          </p>
+        </div>
+        <div class="grid-2">
+          <div class="card card-accent-yellow">
+            <span class="tag">Featured Partner</span>
+            <h3>Tru Brit</h3>
+            <p>
+              Proud to collaborate with Tru Brit. Use my discount code below at checkout when
+              shopping through my partner link.
+            </p>
+            <div class="code-box">
+              <div>
+                <span class="code-label">Discount Code</span>
+                <!-- Replace DANA10 with your exact Tru Brit code -->
+                <span class="code-value" id="truBritCode">DANA10</span>
+              </div>
+              <button type="button" class="copy-btn" id="copyCodeBtn">Copy Code</button>
+            </div>
+            <div class="btn-row" style="margin-top: 14px;">
+              <!-- Replace # with your exact Tru Brit affiliate link -->
+              <a href="#contact" class="btn btn-outline">Shop Tru Brit</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="tag">Affiliate Partners</span>
+            <h3>More Brands I Recommend</h3>
+            <p>
+              As an affiliate for multiple companies, I share products and tools I actually use and
+              trust. Add your other affiliate links here as you go:
+            </p>
+            <ul style="margin-top: 12px; padding-left: 18px; color: var(--text-muted);">
+              <li><a href="#contact" style="text-decoration: underline;">Affiliate Partner 2 — Add Link</a></li>
+              <li><a href="#contact" style="text-decoration: underline;">Affiliate Partner 3 — Add Link</a></li>
+              <li><a href="#contact" style="text-decoration: underline;">Affiliate Partner 4 — Add Link</a></li>
+            </ul>
+            <p class="note">
+              Affiliate disclosure: Some links on this page may earn me a small commission at no extra
+              cost to you.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <div class="section-header">
+          <h2>Digital Products &amp; Courses</h2>
+          <p>
+            New resources added as they're ready, with guided courses blooming soon.
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag">Digital Product</span>
+            <h3>Digital Resource #1</h3>
+            <p>
+              Space ready for your first guide, workbook, planner, or download whenever you're
+              ready to launch it.
+            </p>
+          </div>
+          <div class="card">
+            <span class="tag">Adding Soon</span>
+            <h3>More Digital Products</h3>
+            <p>
+              New downloads and practical tools will appear right here as I create and release them.
+            </p>
+          </div>
+          <div class="card card-accent-green">
+            <span class="tag tag-soon">Coming Soon</span>
+            <h3>Upcoming Courses</h3>
+            <p>
+              Structured courses are in the works! Want early news when doors open? Send a message
+              below and mention "Courses".
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <h2>Reach Out</h2>
+          <p>
+            For speaking enquiries, brand collaborations, course updates, or just saying hello.
+          </p>
+        </div>
+        <div class="card">
+          <form id="contactForm">
+            <div class="grid-2">
+              <div>
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required />
+              </div>
+              <div>
+                <label for="topic">What is this about?</label>
+                <select id="topic" name="topic">
+                  <option value="Collaboration">Brand Collaboration</option>
+                  <option value="Motivational Speaking">Motivational Speaking</option>
+                  <option value="Courses Coming Soon">Courses Coming Soon</option>
+                  <option value="Affiliate / Partnership">Affiliate / Partnership</option>
+                  <option value="General Hello">General Message</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="message">Your Message</label>
+              <textarea id="message" name="message" placeholder="Tell me a little bit about what you have in mind..." required></textarea>
+            </div>
+            <div>
+              <!-- Replace hello@danaunscripted.co.uk with your real email address -->
+              <button type="submit" class="btn btn-primary" data-email="hello@danaunscripted.co.uk">
+                Send via Email App
+              </button>
+            </div>
+            <p class="note">
+              This opens your device's email app with your message filled in so it works for free on
+              GitHub Pages.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>🌼 <strong>Dana unscripted</strong> &bull; www.danaunscripted.co.uk</p>
+      <p class="note">Grown with warmth, green leaves, and yellow petals.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Copy discount code button
+    const copyCodeBtn = document.getElementById('copyCodeBtn');
+    const truBritCode = document.getElementById('truBritCode');
+
+    copyCodeBtn.addEventListener('click', async () => {
+      const codeText = truBritCode.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(codeText);
+        copyCodeBtn.textContent = 'Copied!';
+        setTimeout(() => {
+          copyCodeBtn.textContent = 'Copy Code';
+        }, 2000);
+      } catch (err) {
+        copyCodeBtn.textContent = 'Select code';
+      }
+    });
+
+    // Mailto contact helper
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const topic = document.getElementById('topic').value;
+      const message = document.getElementById('message').value.trim();
+      const emailBtn = contactForm.querySelector('button[type="submit"]');
+      const recipient = emailBtn.getAttribute('data-email');
+
+      const subject = encodeURIComponent(`Dana unscripted: ${topic} from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nTopic: ${topic}\n\n${message}`);
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
